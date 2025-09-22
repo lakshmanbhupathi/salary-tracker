@@ -105,7 +105,7 @@ The application automatically detects columns based on these keywords (case-inse
 ```
 | Company    | Fixed CTC | Variable | Deductions | Currency | Notes |
 |------------|-----------|----------|------------|----------|-------|
-| Tech Corp  | 100000    | 10000    | 15000      | USD      |       |
+| Tech Corp  | 100000    | 10000    | 15000      | INR      |       |
 | Startup Inc| 80000     | 20000    | 12000      | USD      |       |
 ```
 
@@ -202,19 +202,6 @@ Access H2 database console at: `http://localhost:8080/h2-console`
    - H2 database is in-memory and resets on restart
    - Check H2 console for data verification
    - Verify JPA entity mappings
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new functionality
-5. Ensure all tests pass
-6. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
 
 ## Support
 
