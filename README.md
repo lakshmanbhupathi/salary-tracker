@@ -105,8 +105,8 @@ The application automatically detects columns based on these keywords (case-inse
 ```
 | Company    | Fixed CTC | Variable | Deductions | Currency | Notes |
 |------------|-----------|----------|------------|----------|-------|
-| Tech Corp  | 100000    | 10000    | 15000      | USD      |       |
-| Startup Inc| 80000     | 20000    | 12000      | USD      |       |
+| Tech Corp  | 1000000    | 100000    | 150000      | INR      |       |
+| Startup Inc| 800000     | 200000    | 120000      | INR      |       |
 ```
 
 ## Database Schema
@@ -183,51 +183,3 @@ Access H2 database console at: `http://localhost:8080/h2-console`
 - JDBC URL: `jdbc:h2:mem:salary_tracker`
 - Username: `sa`
 - Password: `password`
-
-## Troubleshooting
-
-### Common Issues
-
-1. **OAuth2 Authentication Fails**
-   - Verify Google OAuth2 credentials are correct
-   - Check redirect URIs in Google Cloud Console
-   - Ensure the application is running on the correct port
-
-2. **Excel Upload Fails**
-   - Check file format (must be .xlsx or .xls)
-   - Verify column headers match expected keywords
-   - Ensure file size is under 10MB
-
-3. **Database Issues**
-   - H2 database is in-memory and resets on restart
-   - Check H2 console for data verification
-   - Verify JPA entity mappings
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new functionality
-5. Ensure all tests pass
-6. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Support
-
-For issues and questions:
-1. Check the troubleshooting section
-2. Review the test cases for usage examples
-3. Create an issue in the repository
-
-## Future Enhancements
-
-- [ ] Real-time currency exchange rates API integration
-- [ ] Advanced salary analytics and insights
-- [ ] Export functionality (PDF reports, CSV)
-- [ ] Mobile app development
-- [ ] Multi-user support with admin panel
-- [ ] Salary benchmarking with industry data
