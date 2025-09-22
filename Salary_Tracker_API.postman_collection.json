@@ -1,0 +1,285 @@
+{
+	"info": {
+		"_postman_id": "salary-tracker-api",
+		"name": "Salary Tracker API",
+		"description": "Personal Salary Tracker API endpoints for managing salary history across multiple years, currencies, and companies.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login Page",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Google OAuth2 Login",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/oauth2/authorization/google",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"oauth2",
+								"authorization",
+								"google"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Salary Management",
+			"item": [
+				{
+					"name": "Upload Salary Excel",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "salary_data.xlsx"
+								},
+								{
+									"key": "baseCurrency",
+									"value": "USD",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/salaries/upload?baseCurrency={{baseCurrency}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"salaries",
+								"upload"
+							],
+							"query": [
+								{
+									"key": "baseCurrency",
+									"value": "{{baseCurrency}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Salary by Year",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/salaries/{{year}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"salaries",
+								"{{year}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Salary Trend",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/salaries/trend?baseCurrency={{baseCurrency}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"salaries",
+								"trend"
+							],
+							"query": [
+								{
+									"key": "baseCurrency",
+									"value": "{{baseCurrency}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Latest Salary",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/salaries/latest?baseCurrency={{baseCurrency}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"salaries",
+								"latest"
+							],
+							"query": [
+								{
+									"key": "baseCurrency",
+									"value": "{{baseCurrency}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Salary Hike",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/salaries/{{year}}/hike?hikePercentage={{hikePercentage}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"salaries",
+								"{{year}}",
+								"hike"
+							],
+							"query": [
+								{
+									"key": "hikePercentage",
+									"value": "{{hikePercentage}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Company Switch",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"year\": 2024,\n  \"fixedCtc\": 120000,\n  \"variable\": 15000,\n  \"deductions\": 18000,\n  \"currency\": \"USD\",\n  \"baseCurrency\": \"USD\",\n  \"notes\": \"New company switch\",\n  \"company\": {\n    \"name\": \"New Company Inc\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/salaries/switch",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"salaries",
+								"switch"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Compare Salary Across Companies",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/salaries/compare?baseCurrency={{baseCurrency}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"salaries",
+								"compare"
+							],
+							"query": [
+								{
+									"key": "baseCurrency",
+									"value": "{{baseCurrency}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Salaries",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/salaries",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"salaries"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "baseCurrency",
+			"value": "USD"
+		},
+		{
+			"key": "year",
+			"value": "2023"
+		},
+		{
+			"key": "hikePercentage",
+			"value": "10"
+		}
+	]
+}
